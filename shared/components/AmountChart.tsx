@@ -4,12 +4,11 @@ import {
   ChartTooltip,
   ChartTooltipContent,
 } from "@/components/ui/chart";
-import React from "react";
 import { Bar, BarChart, LabelList, XAxis, YAxis } from "recharts";
 //Utils
 import { formatAmount } from "@/shared/lib/utils/formatAmount";
 
-type PanelChartProps = {
+type AmountChartProps = {
   data: {
     month: string;
     amount: number;
@@ -17,7 +16,7 @@ type PanelChartProps = {
   currency: string;
 };
 
-const PanelChart = ({ data, currency }: PanelChartProps) => {
+const AmountChart = ({ data, currency }: AmountChartProps) => {
   const chartConfig = {
     amount: {
       label: "Amount",
@@ -48,7 +47,7 @@ const PanelChart = ({ data, currency }: PanelChartProps) => {
         accessibilityLayer
         data={data}
         //barSize={60}
-        margin={{ top: 12, left: 4, right: 4 }}
+        margin={{ top: 15, left: 4, right: 4 }}
       >
         <Bar
           dataKey="amount"
@@ -62,12 +61,18 @@ const PanelChart = ({ data, currency }: PanelChartProps) => {
             className="fill-foreground"
             fontSize={12}
             content={(props) => {
-              const { x, y, value } = props;
+              const { x, y, width, value } = props;
               const numericValue = Number(value ?? 0);
               const amount = formatChartAmount(numericValue, currency || "USD");
 
               return (
-                <text x={x} y={y} dy={-10} className="fill-primary text-xs">
+                <text
+                  x={Number(x) + Number(width) / 2}
+                  y={y}
+                  dy={-10}
+                  className="fill-primary text-xs"
+                  textAnchor="middle"
+                >
                   {amount}
                 </text>
               );
@@ -122,4 +127,4 @@ const PanelChart = ({ data, currency }: PanelChartProps) => {
   );
 };
 
-export default PanelChart;
+export default AmountChart;

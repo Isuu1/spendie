@@ -2,7 +2,7 @@ import React, { useMemo, useState } from "react";
 import { useTransactions } from "../transactions/hooks/useTransactions";
 import Button from "@/shared/components/ui/Button";
 import dayjs from "dayjs";
-import PanelChart from "@/shared/components/PanelChart";
+import AmountChart from "@/shared/components/AmountChart";
 import { useUserSettings } from "../user/hooks/useUserSettings";
 import { Transaction } from "../transactions/types/transaction";
 
@@ -86,7 +86,10 @@ const IncomePanel = () => {
             No income data available for the selected period.
           </p>
         ) : (
-          <PanelChart data={chartData} currency={settings?.currency || "USD"} />
+          <AmountChart
+            data={chartData}
+            currency={settings?.currency || "USD"}
+          />
         )}
       </div>
     </div>
