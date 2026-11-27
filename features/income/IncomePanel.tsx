@@ -1,7 +1,10 @@
-import React, { useState } from "react";
+import React, { useMemo, useState } from "react";
 import { useTransactions } from "../transactions/hooks/useTransactions";
 import Button from "@/shared/components/ui/Button";
-import IncomeChart from "./IncomeChart";
+import dayjs from "dayjs";
+import PanelChart from "@/shared/components/PanelChart";
+import { useUserSettings } from "../user/hooks/useUserSettings";
+import { Transaction } from "../transactions/types/transaction";
 
 type periodOptions = "last3Months" | "last6Months";
 
@@ -16,6 +19,39 @@ const IncomePanel = () => {
       setSelectedPeriod(value);
     }
   };
+
+  const { data: settings } = useUserSettings();
+
+  const periodMap = {
+    last3Months: 3,
+    last6Months: 6,
+  } as const;
+
+  const monthsToShow = periodMap[selectedPeriod];
+
+  const chartData = useMemo(() => {
+    const incomeByMonth = new Map<string, number>();
+
+    transactions.forEach((transaction: Transaction) => {
+      if (transaction.amount >= 0) return;
+      const monthKey = dayjs(transaction.date).format("YYYY-MM");
+
+      incomeByMonth.set(
+        monthKey,
+        (incomeByMonth.get(monthKey) ?? 0) + Math.abs(transaction.amount),
+      );
+    });
+
+    return Array.from({ length: monthsToShow }, (_, index) => {
+      const month = dayjs().subtract(monthsToShow - 1 - index, "month");
+      const monthKey = month.format("YYYY-MM");
+
+      return {
+        month: month.format("MMM"),
+        amount: incomeByMonth.get(monthKey) ?? 0,
+      };
+    });
+  }, [transactions, monthsToShow]);
 
   return (
     <div className="flex flex-col gap-4 grow">
@@ -50,10 +86,7 @@ const IncomePanel = () => {
             No income data available for the selected period.
           </p>
         ) : (
-          <IncomeChart
-            transactions={transactions}
-            selectedPeriod={selectedPeriod}
-          />
+          <PanelChart data={chartData} currency={settings?.currency || "USD"} />
         )}
       </div>
     </div>
