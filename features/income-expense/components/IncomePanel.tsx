@@ -1,25 +1,21 @@
 import React, { useMemo, useState } from "react";
-import { useTransactions } from "../../transactions/hooks/useTransactions";
 import dayjs from "dayjs";
-import AmountChart from "@/features/income-expense/components/AmountChart";
+//Hooks
+import { useTransactions } from "../../transactions/hooks/useTransactions";
 import { useUserSettings } from "../../user/hooks/useUserSettings";
-import { Transaction } from "../../transactions/types/transaction";
+//Components
+import AmountChart from "@/features/income-expense/components/AmountChart";
 import PeriodSelector from "./PeriodSelector";
+//Types
+import { Transaction } from "../../transactions/types/transaction";
 
 type periodOptions = "last3Months" | "last6Months";
 
 const IncomePanel = () => {
-  const { data: transactions = [] } = useTransactions();
-
   const [selectedPeriod, setSelectedPeriod] =
     useState<periodOptions>("last3Months");
 
-  const handleSelectChange = (value: string) => {
-    if (value === "last3Months" || value === "last6Months") {
-      setSelectedPeriod(value);
-    }
-  };
-
+  const { data: transactions = [] } = useTransactions();
   const { data: settings } = useUserSettings();
 
   const periodMap = {
@@ -77,30 +73,8 @@ const IncomePanel = () => {
         <h4 className="text-secondary">Income</h4>
         <PeriodSelector
           selectedPeriod={selectedPeriod}
-          handleSelectChange={handleSelectChange}
+          onChange={setSelectedPeriod}
         />
-        {/* <div className="flex gap-2">
-          <Button
-            size="sm"
-            variant="secondary"
-            className={`bg-background ${
-              selectedPeriod === "last6Months" ? "bg-accent" : ""
-            }`}
-            onClick={() => handleSelectChange("last6Months")}
-          >
-            Last 6 months
-          </Button>
-          <Button
-            size="sm"
-            variant="secondary"
-            className={`bg-background ${
-              selectedPeriod === "last3Months" ? "bg-accent" : ""
-            }`}
-            onClick={() => handleSelectChange("last3Months")}
-          >
-            Last 3 months
-          </Button>
-        </div> */}
       </div>
       <p>{displayedMonths}</p>
       <div className="grow flex flex-col justify-center">
@@ -115,9 +89,9 @@ const IncomePanel = () => {
           />
         )}
       </div>
-      <div className="flex gap-2 leading-none font-medium">
+      {/* <div className="flex gap-2 leading-none font-medium">
         Summary of all income transactions
-      </div>
+      </div> */}
     </div>
   );
 };

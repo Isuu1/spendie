@@ -7,6 +7,7 @@ import {
 import { Bar, BarChart, CartesianGrid, LabelList, XAxis } from "recharts";
 //Utils
 import { formatAmount } from "@/shared/lib/utils/formatAmount";
+import { formatChartAmount } from "../lib/utils/formatChartAmount";
 
 type AmountChartProps = {
   data: {
@@ -23,23 +24,6 @@ const AmountChart = ({ data, currency }: AmountChartProps) => {
       color: "#d34702",
     },
   } satisfies ChartConfig;
-
-  const formatChartAmount = (amount: number, currency: string) => {
-    const symbol =
-      new Intl.NumberFormat("en-GB", {
-        style: "currency",
-        currency,
-        currencyDisplay: "narrowSymbol",
-      })
-        .formatToParts(0)
-        .find((part) => part.type === "currency")?.value ?? "";
-
-    if (Math.abs(amount) >= 1000) {
-      return `${symbol}${(amount / 1000).toFixed(1)}k`;
-    }
-
-    return `${symbol}${Math.round(amount)}`;
-  };
 
   return (
     <ChartContainer config={chartConfig} className="mt-4 h-62.5">
@@ -67,7 +51,7 @@ const AmountChart = ({ data, currency }: AmountChartProps) => {
             content={(props) => {
               const { x, y, width, value } = props;
               const numericValue = Number(value ?? 0);
-              const amount = formatChartAmount(numericValue, currency || "USD");
+              const amount = formatChartAmount(numericValue, currency);
 
               return (
                 <text

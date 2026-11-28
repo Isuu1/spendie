@@ -1,25 +1,20 @@
-import { useTransactions } from "@/features/transactions/hooks/useTransactions";
 import React, { useMemo, useState } from "react";
-import AmountChart from "@/features/income-expense/components/AmountChart";
-import { useUserSettings } from "@/features/user/hooks/useUserSettings";
 import dayjs from "dayjs";
-import { Transaction } from "@/features/transactions/types/transaction";
+//Hooks
+import { useTransactions } from "@/features/transactions/hooks/useTransactions";
+import { useUserSettings } from "@/features/user/hooks/useUserSettings";
+//Components
+import AmountChart from "@/features/income-expense/components/AmountChart";
 import PeriodSelector from "./PeriodSelector";
-
-type periodOptions = "last3Months" | "last6Months";
+//Types
+import { Transaction } from "@/features/transactions/types/transaction";
+import { PeriodOptions } from "../types/periodOptions";
 
 const ExpensePanel = () => {
-  const { data: transactions = [] } = useTransactions();
-
   const [selectedPeriod, setSelectedPeriod] =
-    useState<periodOptions>("last3Months");
+    useState<PeriodOptions>("last3Months");
 
-  const handleSelectChange = (value: string) => {
-    if (value === "last3Months" || value === "last6Months") {
-      setSelectedPeriod(value);
-    }
-  };
-
+  const { data: transactions = [] } = useTransactions();
   const { data: settings } = useUserSettings();
 
   const periodMap = {
@@ -60,30 +55,8 @@ const ExpensePanel = () => {
         <h4 className="text-secondary">Expense</h4>
         <PeriodSelector
           selectedPeriod={selectedPeriod}
-          handleSelectChange={handleSelectChange}
+          onChange={setSelectedPeriod}
         />
-        {/* <div className="flex gap-2">
-          <Button
-            size="sm"
-            variant="secondary"
-            className={`bg-background ${
-              selectedPeriod === "last6Months" ? "bg-accent" : ""
-            }`}
-            onClick={() => handleSelectChange("last6Months")}
-          >
-            Last 6 months
-          </Button>
-          <Button
-            size="sm"
-            variant="secondary"
-            className={`bg-background ${
-              selectedPeriod === "last3Months" ? "bg-accent" : ""
-            }`}
-            onClick={() => handleSelectChange("last3Months")}
-          >
-            Last 3 months
-          </Button>
-        </div> */}
       </div>
       <div className="grow flex flex-col justify-center">
         {transactions && transactions.length === 0 ? (
@@ -93,7 +66,7 @@ const ExpensePanel = () => {
         ) : (
           <AmountChart
             data={chartData}
-            currency={settings?.currency || "USD"}
+            currency={settings?.currency ?? "USD"}
           />
         )}
       </div>
