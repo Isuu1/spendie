@@ -2,7 +2,7 @@ import React, { useMemo, useState } from "react";
 import { useTransactions } from "../../transactions/hooks/useTransactions";
 import Button from "@/shared/components/ui/Button";
 import dayjs from "dayjs";
-import AmountChart from "@/shared/components/AmountChart";
+import AmountChart from "@/features/income-expense/components/AmountChart";
 import { useUserSettings } from "../../user/hooks/useUserSettings";
 import { Transaction } from "../../transactions/types/transaction";
 

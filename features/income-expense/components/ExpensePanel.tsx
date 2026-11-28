@@ -1,7 +1,7 @@
 import { useTransactions } from "@/features/transactions/hooks/useTransactions";
 import Button from "@/shared/components/ui/Button";
 import React, { useMemo, useState } from "react";
-import AmountChart from "@/shared/components/AmountChart";
+import AmountChart from "@/features/income-expense/components/AmountChart";
 import { useUserSettings } from "@/features/user/hooks/useUserSettings";
 import dayjs from "dayjs";
 import { Transaction } from "@/features/transactions/types/transaction";
