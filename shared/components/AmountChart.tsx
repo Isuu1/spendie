@@ -4,7 +4,7 @@ import {
   ChartTooltip,
   ChartTooltipContent,
 } from "@/components/ui/chart";
-import { Bar, BarChart, LabelList, XAxis, YAxis } from "recharts";
+import { Bar, BarChart, CartesianGrid, LabelList, XAxis } from "recharts";
 //Utils
 import { formatAmount } from "@/shared/lib/utils/formatAmount";
 
@@ -46,9 +46,13 @@ const AmountChart = ({ data, currency }: AmountChartProps) => {
       <BarChart
         accessibilityLayer
         data={data}
-        //barSize={60}
         margin={{ top: 15, left: 4, right: 4 }}
       >
+        <CartesianGrid
+          vertical={false}
+          strokeDasharray="3 3"
+          strokeOpacity={0.4}
+        />
         <Bar
           dataKey="amount"
           fill="#d34702"
@@ -85,20 +89,17 @@ const AmountChart = ({ data, currency }: AmountChartProps) => {
               indicator="line"
               hideLabel
               className="bg-background border-0 gap-10"
-              formatter={(value, name) => {
+              formatter={(value) => {
                 // ensure value is a number (formatter may receive undefined)
                 const numericValue = Number(value ?? 0);
                 const amount = formatAmount(
                   numericValue,
                   currency || "USD",
                 ).displayAmount;
-                const label = name === "expense" ? "Expense" : name;
                 return (
                   <span className="flex items-center gap-2">
                     <span className="bg-accent rounded-full size-3" />
-                    <span>
-                      {label}: {amount}
-                    </span>
+                    <span>{amount}</span>
                   </span>
                 );
               }}
@@ -114,13 +115,6 @@ const AmountChart = ({ data, currency }: AmountChartProps) => {
           axisLine={false}
           tickMargin={8}
           tickFormatter={(value) => value.slice(0, 3)}
-        />
-        <YAxis
-          stroke="white"
-          dataKey="amount"
-          tickLine={false}
-          axisLine={false}
-          tickMargin={20}
         />
       </BarChart>
     </ChartContainer>

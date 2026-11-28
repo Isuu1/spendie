@@ -29,6 +29,24 @@ const IncomePanel = () => {
 
   const monthsToShow = periodMap[selectedPeriod];
 
+  //Display which months are displayed now
+  const displayedMonths = useMemo(() => {
+    const months: string[] = [];
+    for (let i = 0; i < monthsToShow; i++) {
+      const month = dayjs().subtract(monthsToShow - 1 - i, "month");
+      //take first and last month and display them with a dash
+      if (i === 0 || i === monthsToShow - 1) {
+        months.push(month.format("MMMM"));
+      }
+      //add dash between first and last month
+      if (i === 0 && monthsToShow > 1) {
+        months.push(" - ");
+      }
+    }
+    const currentYear = dayjs().year();
+    return `${months.join("")} ${currentYear}`;
+  }, [monthsToShow]);
+
   const chartData = useMemo(() => {
     const incomeByMonth = new Map<string, number>();
 
@@ -80,6 +98,7 @@ const IncomePanel = () => {
           </Button>
         </div>
       </div>
+      <p>{displayedMonths}</p>
       <div className="grow flex flex-col justify-center">
         {transactions && transactions.length === 0 ? (
           <p className="text-sm text-muted-foreground self-center">
@@ -91,6 +110,9 @@ const IncomePanel = () => {
             currency={settings?.currency || "USD"}
           />
         )}
+      </div>
+      <div className="flex gap-2 leading-none font-medium">
+        Summary of all income transactions
       </div>
     </div>
   );
