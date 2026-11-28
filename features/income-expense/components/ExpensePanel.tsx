@@ -1,10 +1,10 @@
 import { useTransactions } from "@/features/transactions/hooks/useTransactions";
-import Button from "@/shared/components/ui/Button";
 import React, { useMemo, useState } from "react";
 import AmountChart from "@/features/income-expense/components/AmountChart";
 import { useUserSettings } from "@/features/user/hooks/useUserSettings";
 import dayjs from "dayjs";
 import { Transaction } from "@/features/transactions/types/transaction";
+import PeriodSelector from "./PeriodSelector";
 
 type periodOptions = "last3Months" | "last6Months";
 
@@ -58,7 +58,11 @@ const ExpensePanel = () => {
     <div className="flex flex-col gap-4 grow">
       <div className="flex items-center justify-between gap-4">
         <h4 className="text-secondary">Expense</h4>
-        <div className="flex gap-2">
+        <PeriodSelector
+          selectedPeriod={selectedPeriod}
+          handleSelectChange={handleSelectChange}
+        />
+        {/* <div className="flex gap-2">
           <Button
             size="sm"
             variant="secondary"
@@ -79,7 +83,7 @@ const ExpensePanel = () => {
           >
             Last 3 months
           </Button>
-        </div>
+        </div> */}
       </div>
       <div className="grow flex flex-col justify-center">
         {transactions && transactions.length === 0 ? (
