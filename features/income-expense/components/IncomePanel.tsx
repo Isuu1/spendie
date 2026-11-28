@@ -1,10 +1,10 @@
 import React, { useMemo, useState } from "react";
-import { useTransactions } from "../transactions/hooks/useTransactions";
+import { useTransactions } from "../../transactions/hooks/useTransactions";
 import Button from "@/shared/components/ui/Button";
 import dayjs from "dayjs";
 import AmountChart from "@/shared/components/AmountChart";
-import { useUserSettings } from "../user/hooks/useUserSettings";
-import { Transaction } from "../transactions/types/transaction";
+import { useUserSettings } from "../../user/hooks/useUserSettings";
+import { Transaction } from "../../transactions/types/transaction";
 
 type periodOptions = "last3Months" | "last6Months";
 
