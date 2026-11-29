@@ -3,8 +3,8 @@ import React from "react";
 import TotalBalancePanel from "@/features/total-balance/components/TotalBalancePanel";
 import AccountsPanel from "@/features/accounts/components/AccountsPanel";
 import TransactionsPanel from "@/features/transactions/components/TransactionsPanel";
-import IncomePanel from "@/features/income/IncomePanel";
-import ExpensePanel from "@/features/expense/components/ExpensePanel";
+import IncomePanel from "@/features/income-expense/components/IncomePanel";
+import ExpensePanel from "@/features/income-expense/components/ExpensePanel";
 
 export type PanelId =
   | "total-balance"
