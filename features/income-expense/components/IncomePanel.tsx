@@ -8,12 +8,13 @@ import AmountChart from "@/features/income-expense/components/AmountChart";
 import PeriodSelector from "./PeriodSelector";
 //Types
 import { Transaction } from "../../transactions/types/transaction";
-
-type periodOptions = "last3Months" | "last6Months";
+import { PeriodOptions } from "../types/periodOptions";
+//Utils
+import { displayMonthsRange } from "../lib/utils/displayMonthsRange";
 
 const IncomePanel = () => {
   const [selectedPeriod, setSelectedPeriod] =
-    useState<periodOptions>("last3Months");
+    useState<PeriodOptions>("last3Months");
 
   const { data: transactions = [] } = useTransactions();
   const { data: settings } = useUserSettings();
@@ -25,23 +26,7 @@ const IncomePanel = () => {
 
   const monthsToShow = periodMap[selectedPeriod];
 
-  //Display which months are displayed now
-  const displayedMonths = useMemo(() => {
-    const months: string[] = [];
-    for (let i = 0; i < monthsToShow; i++) {
-      const month = dayjs().subtract(monthsToShow - 1 - i, "month");
-      //take first and last month and display them with a dash
-      if (i === 0 || i === monthsToShow - 1) {
-        months.push(month.format("MMMM"));
-      }
-      //add dash between first and last month
-      if (i === 0 && monthsToShow > 1) {
-        months.push(" - ");
-      }
-    }
-    const currentYear = dayjs().year();
-    return `${months.join("")} ${currentYear}`;
-  }, [monthsToShow]);
+  const displayedMonths = displayMonthsRange(monthsToShow);
 
   const chartData = useMemo(() => {
     const incomeByMonth = new Map<string, number>();

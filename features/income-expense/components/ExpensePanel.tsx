@@ -9,6 +9,8 @@ import PeriodSelector from "./PeriodSelector";
 //Types
 import { Transaction } from "@/features/transactions/types/transaction";
 import { PeriodOptions } from "../types/periodOptions";
+//Utils
+import { displayMonthsRange } from "../lib/utils/displayMonthsRange";
 
 const ExpensePanel = () => {
   const [selectedPeriod, setSelectedPeriod] =
@@ -23,6 +25,8 @@ const ExpensePanel = () => {
   } as const;
 
   const monthsToShow = periodMap[selectedPeriod];
+
+  const displayedMonths = displayMonthsRange(monthsToShow);
 
   const chartData = useMemo(() => {
     const expenseByMonth = new Map<string, number>();
@@ -58,6 +62,7 @@ const ExpensePanel = () => {
           onChange={setSelectedPeriod}
         />
       </div>
+      <p>{displayedMonths}</p>
       <div className="grow flex flex-col justify-center">
         {transactions && transactions.length === 0 ? (
           <p className="text-sm text-muted-foreground self-center">
