@@ -26,7 +26,7 @@ const AmountChart = ({ data, currency }: AmountChartProps) => {
   } satisfies ChartConfig;
 
   return (
-    <ChartContainer config={chartConfig} className="mt-4 h-full">
+    <ChartContainer config={chartConfig} className="h-full flex grow">
       <BarChart
         accessibilityLayer
         data={data}
