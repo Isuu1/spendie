@@ -19,8 +19,6 @@ const IncomePanel = () => {
     selectedPeriod,
   });
 
-  console.log("chartData", chartData);
-
   return (
     <div className="flex flex-col gap-4 grow">
       <div className="flex items-center justify-between gap-4">
@@ -39,7 +37,7 @@ const IncomePanel = () => {
         ) : (
           <AmountChart
             data={chartData}
-            currency={settings?.currency || "USD"}
+            currency={settings?.currency ?? "GBP"}
           />
         )}
       </div>
