@@ -1,56 +1,25 @@
-import React, { useMemo, useState } from "react";
-import dayjs from "dayjs";
+import React, { useState } from "react";
 //Hooks
-import { useTransactions } from "../../transactions/hooks/useTransactions";
 import { useUserSettings } from "../../user/hooks/useUserSettings";
+import { useIncomeExpenseData } from "../hooks/useIncomeExpenseData";
 //Components
 import AmountChart from "@/features/income-expense/components/AmountChart";
 import PeriodSelector from "./PeriodSelector";
 //Types
-import { Transaction } from "../../transactions/types/transaction";
 import { PeriodOptions } from "../types/periodOptions";
-//Utils
-import { displayMonthsRange } from "../lib/utils/displayMonthsRange";
 
 const IncomePanel = () => {
   const [selectedPeriod, setSelectedPeriod] =
     useState<PeriodOptions>("last3Months");
 
-  const { data: transactions = [] } = useTransactions();
   const { data: settings } = useUserSettings();
 
-  const periodMap = {
-    last3Months: 3,
-    last6Months: 6,
-  } as const;
+  const { chartData, displayedMonths, hasTransactions } = useIncomeExpenseData({
+    type: "income",
+    selectedPeriod,
+  });
 
-  const monthsToShow = periodMap[selectedPeriod];
-
-  const displayedMonths = displayMonthsRange(monthsToShow);
-
-  const chartData = useMemo(() => {
-    const incomeByMonth = new Map<string, number>();
-
-    transactions.forEach((transaction: Transaction) => {
-      if (transaction.amount >= 0) return;
-      const monthKey = dayjs(transaction.date).format("YYYY-MM");
-
-      incomeByMonth.set(
-        monthKey,
-        (incomeByMonth.get(monthKey) ?? 0) + Math.abs(transaction.amount),
-      );
-    });
-
-    return Array.from({ length: monthsToShow }, (_, index) => {
-      const month = dayjs().subtract(monthsToShow - 1 - index, "month");
-      const monthKey = month.format("YYYY-MM");
-
-      return {
-        month: month.format("MMM"),
-        amount: incomeByMonth.get(monthKey) ?? 0,
-      };
-    });
-  }, [transactions, monthsToShow]);
+  console.log("chartData", chartData);
 
   return (
     <div className="flex flex-col gap-4 grow">
@@ -63,7 +32,7 @@ const IncomePanel = () => {
       </div>
       <p>{displayedMonths}</p>
       <div className="grow flex flex-col justify-center">
-        {transactions && transactions.length === 0 ? (
+        {!hasTransactions ? (
           <p className="text-sm text-muted-foreground self-center">
             No income data available for the selected period.
           </p>
