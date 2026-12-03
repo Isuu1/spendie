@@ -7,37 +7,53 @@ type AggregatedTransaction = {
   amount: number;
 };
 
+type DailyCurrencyTotals = Map<string, Map<string, number>>;
+
 export async function aggregateTransactions(
   transactions: Transaction[],
   targetCurrency: string,
 ): Promise<AggregatedTransaction[]> {
-  const convertedTransactions = await Promise.all(
-    transactions.map(async (transaction) => {
-      const date = dayjs(transaction.date).format("YYYY-MM-DD");
+  const dailyCurrencyTotals: DailyCurrencyTotals = new Map();
 
-      const amount = await convertAmount(
-        transaction.amount,
-        transaction.iso_currency_code,
+  // Group transactions by date + source currency
+  for (const transaction of transactions) {
+    const date = dayjs(transaction.date).format("YYYY-MM-DD");
+    const currency = transaction.iso_currency_code;
+
+    if (!dailyCurrencyTotals.has(date)) {
+      dailyCurrencyTotals.set(date, new Map());
+    }
+
+    const currencyTotals = dailyCurrencyTotals.get(date)!;
+
+    currencyTotals.set(
+      currency,
+      (currencyTotals.get(currency) ?? 0) + Math.abs(transaction.amount),
+    );
+  }
+
+  const monthlyTotals = new Map<string, number>();
+
+  // Convert each date/currency total once
+  for (const [date, currencyTotals] of dailyCurrencyTotals) {
+    const month = date.slice(0, 7);
+
+    for (const [sourceCurrency, amount] of currencyTotals) {
+      const convertedAmount = await convertAmount(
+        amount,
+        sourceCurrency,
         targetCurrency,
         date,
       );
 
-      return {
-        date: transaction.date,
-        amount,
-      };
-    }),
-  );
-
-  const grouped = new Map<string, number>();
-
-  for (const transaction of convertedTransactions) {
-    const month = dayjs(transaction.date).format("YYYY-MM");
-
-    grouped.set(month, (grouped.get(month) ?? 0) + transaction.amount);
+      monthlyTotals.set(
+        month,
+        (monthlyTotals.get(month) ?? 0) + convertedAmount,
+      );
+    }
   }
 
-  return Array.from(grouped.entries()).map(([month, amount]) => ({
+  return Array.from(monthlyTotals.entries()).map(([month, amount]) => ({
     month,
     amount,
   }));

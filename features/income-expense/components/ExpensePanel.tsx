@@ -17,6 +17,7 @@ const ExpensePanel = () => {
   const { chartData, displayedMonths, hasTransactions } = useIncomeExpenseData({
     type: "expense",
     selectedPeriod,
+    currency: settings?.currency ?? "USD",
   });
 
   return (
