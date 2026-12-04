@@ -9,6 +9,7 @@ import DashboardMobileSidebar from "./DashboardMobileSidebar";
 import { AnimatePresence } from "motion/react";
 //Icons
 import { Bell, Menu } from "lucide-react";
+import CurrencySelector from "./CurrencySelector";
 
 const DashboardHeader = () => {
   const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
@@ -39,6 +40,7 @@ const DashboardHeader = () => {
         >
           <Menu size={14} />
         </span>
+        <CurrencySelector />
         <span
           className={cn(
             "relative cursor-pointer p-2.5 rounded-full bg-card transition-colors",
