@@ -1,45 +1,28 @@
-import React from "react";
-import dayjs from "dayjs";
 //Components
 import FutureBalance from "../../future-balance/components/FutureBalance";
 import DashboardPanelLoader from "@/features/dashboard/components/DashboardPanelLoader";
+import { Amount } from "@/shared/components/Amount";
 //Hooks
-import { useAccounts } from "@/features/accounts/hooks/useAccounts";
-import { useTransactions } from "@/features/transactions/hooks/useTransactions";
-//Types
-import { Account } from "@/features/accounts/types/account";
-//Utils
-import { calculateFinancialSummary } from "@/features/transactions/lib/utils/calculateFinancialSummary";
-import { getTransactionsInPeriod } from "@/features/transactions/lib/utils/getTransactionsInPeriod";
+import { useTotalBalance } from "../hooks/useTotalBalance";
+import { useUserSettings } from "@/features/user/hooks/useUserSettings";
+import { useMonthlySummary } from "../hooks/useMonthlySummary";
+//Icons
+import { ChevronDown, ChevronUp } from "lucide-react";
 //Context
 import { FutureBalanceProvider } from "@/features/future-balance/context/FutureBalanceContext";
-import { ChevronDown, ChevronUp } from "lucide-react";
-import { Amount } from "@/shared/components/Amount";
-import { calculateBalances } from "../lib/calculateBalances";
 
 const TotalBalancePanel = () => {
-  const { data = [], isLoading } = useAccounts();
+  const { data: settings } = useUserSettings();
 
-  const { data: transactions = [] } = useTransactions();
+  const currency = settings?.currency ?? "GBP";
+
+  const { active, hidden, isLoading } = useTotalBalance(currency);
+
+  const { income, expenses } = useMonthlySummary(currency);
 
   if (isLoading) {
     return <DashboardPanelLoader height={218} />;
   }
-
-  const { active, hidden } = calculateBalances(data as Account[]);
-
-  const startOfMonth = dayjs().startOf("month").toDate();
-  const endOfMonth = dayjs().endOf("month").toDate();
-
-  const currentMonthTransactions = getTransactionsInPeriod(
-    transactions,
-    startOfMonth,
-    endOfMonth,
-  );
-
-  const { income, expenses } = calculateFinancialSummary(
-    currentMonthTransactions,
-  );
 
   return (
     <div className="flex flex-col gap-4 grow">
