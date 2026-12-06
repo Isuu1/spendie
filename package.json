@@ -31,6 +31,7 @@
     "dayjs": "^1.11.19",
     "embla-carousel-autoplay": "^8.6.0",
     "embla-carousel-react": "^8.6.0",
+    "flag-icons": "^7.6.0",
     "jose": "^6.2.10",
     "js-sha256": "^1.0.0",
     "lucide-react": "^1.12.0",
