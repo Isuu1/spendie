@@ -14,10 +14,12 @@ const ExpensePanel = () => {
 
   const { data: settings } = useUserSettings();
 
+  const currency = settings?.currency ?? "GBP";
+
   const { chartData, displayedMonths, hasTransactions } = useIncomeExpenseData({
     type: "expense",
     selectedPeriod,
-    currency: settings?.currency ?? "USD",
+    currency,
   });
 
   return (
@@ -36,10 +38,7 @@ const ExpensePanel = () => {
             No expense data available for the selected period.
           </p>
         ) : (
-          <AmountChart
-            data={chartData}
-            currency={settings?.currency ?? "GBP"}
-          />
+          <AmountChart data={chartData} currency={currency} />
         )}
       </div>
     </div>

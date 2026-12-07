@@ -14,10 +14,12 @@ const IncomePanel = () => {
 
   const { data: settings } = useUserSettings();
 
+  const currency = settings?.currency ?? "GBP";
+
   const { chartData, displayedMonths, hasTransactions } = useIncomeExpenseData({
     type: "income",
     selectedPeriod,
-    currency: settings?.currency ?? "USD",
+    currency,
   });
 
   return (
@@ -36,10 +38,7 @@ const IncomePanel = () => {
             No income data available for the selected period.
           </p>
         ) : (
-          <AmountChart
-            data={chartData}
-            currency={settings?.currency ?? "GBP"}
-          />
+          <AmountChart data={chartData} currency={currency} />
         )}
       </div>
       {/* <div className="flex gap-2 leading-none font-medium">
