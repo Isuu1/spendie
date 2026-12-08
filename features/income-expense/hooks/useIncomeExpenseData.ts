@@ -71,7 +71,11 @@ export function useIncomeExpenseData({
       .join("|");
   }, [filteredTransactions]);
 
-  const { data: aggregatedTransactions = [], isLoading } = useQuery({
+  const {
+    data: aggregatedTransactions = [],
+    isLoading,
+    error,
+  } = useQuery({
     queryKey: [
       "income-expense",
       type,
@@ -108,5 +112,6 @@ export function useIncomeExpenseData({
     displayedMonths,
     hasTransactions: filteredTransactions.length > 0,
     isLoading,
+    error,
   };
 }

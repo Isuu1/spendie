@@ -7,6 +7,7 @@ import AmountChart from "@/features/income-expense/components/AmountChart";
 import PeriodSelector from "./PeriodSelector";
 //Types
 import { PeriodOptions } from "../types/periodOptions";
+import DashboardPanelLoader from "@/features/dashboard/components/DashboardPanelLoader";
 
 const IncomePanel = () => {
   const [selectedPeriod, setSelectedPeriod] =
@@ -16,11 +17,12 @@ const IncomePanel = () => {
 
   const currency = settings?.currency ?? "GBP";
 
-  const { chartData, displayedMonths, hasTransactions } = useIncomeExpenseData({
-    type: "income",
-    selectedPeriod,
-    currency,
-  });
+  const { chartData, displayedMonths, hasTransactions, isLoading, error } =
+    useIncomeExpenseData({
+      type: "income",
+      selectedPeriod,
+      currency,
+    });
 
   return (
     <div className="flex flex-col gap-4 grow">
@@ -33,7 +35,13 @@ const IncomePanel = () => {
       </div>
       <p>{displayedMonths}</p>
       <div className="grow flex flex-col justify-center">
-        {!hasTransactions ? (
+        {isLoading ? (
+          <DashboardPanelLoader />
+        ) : error ? (
+          <p className="text-sm text-destructive self-center">
+            Unable to load income data.
+          </p>
+        ) : !hasTransactions ? (
           <p className="text-sm text-muted-foreground self-center">
             No income data available for the selected period.
           </p>
@@ -41,9 +49,6 @@ const IncomePanel = () => {
           <AmountChart data={chartData} currency={currency} />
         )}
       </div>
-      {/* <div className="flex gap-2 leading-none font-medium">
-        Summary of all income transactions
-      </div> */}
     </div>
   );
 };
