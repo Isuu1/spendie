@@ -19,6 +19,8 @@ type FutureBalanceContextType = {
   expenseTotal: number;
 
   futureBalance: number;
+
+  isTotalBalanceLoading: boolean;
 };
 
 const FutureBalanceContext = createContext<FutureBalanceContextType | null>(
@@ -28,11 +30,13 @@ const FutureBalanceContext = createContext<FutureBalanceContextType | null>(
 type FutureBalanceProviderProps = {
   children: React.ReactNode;
   totalBalance: number;
+  isTotalBalanceLoading: boolean;
 };
 
 export const FutureBalanceProvider = ({
   children,
   totalBalance,
+  isTotalBalanceLoading,
 }: FutureBalanceProviderProps) => {
   const [selectedDate, setSelectedDate] = useState<Dayjs | null>(null);
   const [detailsType, setDetailsType] = useState<"income" | "expense" | null>(
@@ -85,6 +89,8 @@ export const FutureBalanceProvider = ({
     expenseTotal: expense,
 
     futureBalance,
+
+    isTotalBalanceLoading,
   };
 
   return (
