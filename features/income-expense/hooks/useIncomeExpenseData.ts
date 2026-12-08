@@ -21,7 +21,8 @@ export function useIncomeExpenseData({
   selectedPeriod,
   currency,
 }: UseIncomeExpenseDataProps) {
-  const { data: transactions = [] } = useTransactions();
+  const { data: transactions = [], isLoading: isTransactionsLoading } =
+    useTransactions();
 
   const periodMap = {
     last3Months: 3,
@@ -73,7 +74,8 @@ export function useIncomeExpenseData({
 
   const {
     data: aggregatedTransactions = [],
-    isLoading,
+    isLoading: isAggregationLoading,
+    isFetching,
     error,
   } = useQuery({
     queryKey: [
@@ -111,7 +113,8 @@ export function useIncomeExpenseData({
     chartData,
     displayedMonths,
     hasTransactions: filteredTransactions.length > 0,
-    isLoading,
+    isLoading: isTransactionsLoading || isAggregationLoading,
+    isFetching,
     error,
   };
 }
