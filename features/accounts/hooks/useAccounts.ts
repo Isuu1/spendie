@@ -5,7 +5,6 @@ export function useAccounts() {
   return useQuery({
     queryKey: ["accounts"],
     queryFn: getAccountsClient,
-    staleTime: 1000 * 60, //1 minute
-    placeholderData: [],
+    staleTime: 1000 * 60 * 5, //5 minutes
   });
 }

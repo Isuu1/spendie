@@ -40,7 +40,7 @@ export function useMonthlySummary(currency: string) {
     queryKey: ["monthly-summary", currency, transactionSignature],
     queryFn: () =>
       calculateMonthlySummaryAction(currentMonthTransactions, currency),
-    enabled: currentMonthTransactions.length > 0,
+    enabled: !isTransactionsLoading && currentMonthTransactions.length > 0,
   });
 
   return {
