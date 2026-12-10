@@ -9,7 +9,7 @@ export function formatAmount(
   const value = absolute ? Math.abs(amount) : amount;
 
   return {
-    displayAmount: new Intl.NumberFormat("en-US", {
+    displayAmount: new Intl.NumberFormat("en-GB", {
       style: "currency",
       currency,
     }).format(value),
