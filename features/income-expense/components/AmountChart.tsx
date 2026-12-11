@@ -6,8 +6,9 @@ import {
 } from "@/components/ui/chart";
 import { Bar, BarChart, CartesianGrid, LabelList, XAxis } from "recharts";
 //Utils
-import { formatAmount } from "@/shared/lib/utils/formatAmount";
 import { formatChartAmount } from "../lib/utils/formatChartAmount";
+//Components
+import { Amount } from "@/shared/components/Amount";
 
 type AmountChartProps = {
   data: {
@@ -76,14 +77,13 @@ const AmountChart = ({ data, currency }: AmountChartProps) => {
               formatter={(value) => {
                 // ensure value is a number (formatter may receive undefined)
                 const numericValue = Number(value ?? 0);
-                const amount = formatAmount(
-                  numericValue,
-                  currency || "USD",
-                ).displayAmount;
                 return (
                   <span className="flex items-center gap-2">
                     <span className="bg-accent rounded-full size-3" />
-                    <span>{amount}</span>
+                    <Amount
+                      amount={numericValue}
+                      currency={currency || "GBP"}
+                    />
                   </span>
                 );
               }}
