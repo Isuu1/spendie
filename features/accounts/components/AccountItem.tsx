@@ -2,7 +2,6 @@ import React, { useEffect, useState } from "react";
 import { cn } from "@/shared/lib/cn";
 //Utils
 import { generateAccountBackground } from "../lib/utils/generateAccountBackground";
-import { formatAmount } from "@/shared/lib/utils/formatAmount";
 //Types
 import { Account } from "@/features/accounts/types/account";
 //Icons
@@ -13,6 +12,7 @@ import { useRenameAccount } from "../hooks/useRenameAccount";
 import { useHideAccount } from "../hooks/useHideAccount";
 //Components
 import AccountItemMenu from "./AccountItemMenu";
+import { Amount } from "@/shared/components/Amount";
 
 type AccountItemProps = {
   account: Account;
@@ -68,11 +68,6 @@ const AccountItem = ({ account, canEdit }: AccountItemProps) => {
     return null;
   }
 
-  const accountBalance = formatAmount(
-    account.current_balance ?? 0,
-    account.currency,
-  ).displayAmount;
-
   return (
     <div
       className="z-1 relative grid grid-rows-3 gap-8 overflow-hidden flex-[0_0_70%] rounded-2xl p-4"
@@ -123,7 +118,12 @@ const AccountItem = ({ account, canEdit }: AccountItemProps) => {
         <p>**** **** **** {account.mask}</p>
       </div>
 
-      <h3 className="self-end">{accountBalance}</h3>
+      <h3 className="self-end">
+        <Amount
+          amount={account.current_balance ?? 0}
+          currency={account.currency}
+        />
+      </h3>
 
       <div
         className={cn(
