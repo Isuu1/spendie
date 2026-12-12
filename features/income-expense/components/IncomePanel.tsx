@@ -17,18 +17,12 @@ const IncomePanel = () => {
 
   const currency = settings?.currency ?? "GBP";
 
-  const {
-    chartData,
-    displayedMonths,
-    hasTransactions,
-    isLoading,
-    isFetching,
-    error,
-  } = useIncomeExpenseData({
-    type: "income",
-    selectedPeriod,
-    currency,
-  });
+  const { chartData, displayedMonths, hasTransactions, isLoading, error } =
+    useIncomeExpenseData({
+      type: "income",
+      selectedPeriod,
+      currency,
+    });
 
   return (
     <div className="flex flex-col gap-4 grow">
@@ -41,7 +35,7 @@ const IncomePanel = () => {
       </div>
       <p>{displayedMonths}</p>
       <div className="grow flex flex-col justify-center">
-        {isLoading || isFetching ? (
+        {isLoading ? (
           <DashboardPanelLoader />
         ) : error ? (
           <p className="text-sm text-destructive self-center">
