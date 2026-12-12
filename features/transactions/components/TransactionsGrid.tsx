@@ -40,7 +40,7 @@ const TransactionsGrid = () => {
   const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>([]);
 
   const table = useReactTable<Transaction>({
-    data: transactions,
+    data: transactions ?? [],
     columns: transactionsColumns,
     getCoreRowModel: getCoreRowModel(),
     getPaginationRowModel: getPaginationRowModel(),
