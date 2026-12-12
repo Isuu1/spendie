@@ -22,7 +22,7 @@ const TransactionsPanel = () => {
   const { data: transactions, isLoading } = useTransactions();
 
   const table = useReactTable<Transaction>({
-    data: transactions,
+    data: transactions ?? [],
     columns: transactionsPanelColumns,
     getCoreRowModel: getCoreRowModel(),
     getFilteredRowModel: getFilteredRowModel(),
