@@ -1,10 +1,14 @@
 import React from "react";
+import dayjs from "dayjs";
+//Types
 import { RecurringPayment } from "../types/recurringPayment";
+//Components
 import PaymentStatus from "./PaymentStatus";
 import PaymentCategory from "./PaymentCategory";
-import dayjs from "dayjs";
+import { Amount } from "@/shared/components/Amount";
+//Icons
 import { Repeat } from "lucide-react";
-import { formatAmount } from "@/shared/lib/utils/formatAmount";
+//Hooks
 import { useUserSettings } from "@/features/user/hooks/useUserSettings";
 
 type PaymentCardProps = {
@@ -13,11 +17,6 @@ type PaymentCardProps = {
 
 const PaymentCard = ({ payment }: PaymentCardProps) => {
   const { data: settings } = useUserSettings();
-
-  const formattedAmount = formatAmount(
-    payment.amount,
-    settings?.currency ?? "",
-  ).displayAmount;
 
   const isPaymentTracked =
     payment.account_id !== null && payment.account_id !== undefined;
@@ -51,7 +50,8 @@ const PaymentCard = ({ payment }: PaymentCardProps) => {
         <span
           className={`font-semibold px-3 py-1 rounded-md ${payment.type === "Expense" ? "bg-red-800" : "bg-green-700"}`}
         >
-          {payment.type === "Expense" ? "-" : "+"} {formattedAmount}
+          {payment.type === "Expense" ? "-" : "+"}{" "}
+          <Amount amount={payment.amount} currency={settings?.currency ?? ""} />
         </span>
         <span className="flex items-center gap-2">
           <Repeat size={16} />

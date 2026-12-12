@@ -7,15 +7,15 @@ import AccountItem from "./AccountItem";
 import Button from "@/shared/components/ui/Button";
 import SyncIcon from "@/shared/components/SyncIcon";
 import ConfirmAction from "@/shared/components/ConfirmAction";
+import PlaidLink from "@/shared/components/PlaidLink/PlaidLink";
+import { Amount } from "@/shared/components/Amount";
 //Utils
 import { lastUpdated } from "../lib/utils/calculateLastSyncTime";
-import { formatAmount } from "@/shared/lib/utils/formatAmount";
 //Hooks
 import { useRemovePlaidItem } from "@/shared/plaid/hooks/useRemovePlaidItem";
 import { useSyncPlaidItem } from "@/shared/plaid/hooks/useSyncPlaidItem";
 //Animations
 import { AnimatePresence } from "motion/react";
-import PlaidLink from "@/shared/components/PlaidLink/PlaidLink";
 
 type InstitutionCardProps = {
   institution: Institution;
@@ -42,16 +42,6 @@ const InstitutionCard = ({ institution }: InstitutionCardProps) => {
   const {
     totalBalances: { active, hidden },
   } = institution;
-
-  const totalBalance = formatAmount(
-    active,
-    institution.accounts[0]?.currency,
-  ).displayAmount;
-
-  const hiddenBalance = formatAmount(
-    hidden,
-    institution.accounts[0]?.currency,
-  ).displayAmount;
 
   if (institution.accounts.length === 0) return null;
 
@@ -95,8 +85,20 @@ const InstitutionCard = ({ institution }: InstitutionCardProps) => {
         )}
       </div>
       <>
-        <h3>Total balance: {totalBalance}</h3>
-        <p className="text-text-secondary!">Hidden: {hiddenBalance}</p>
+        <h3>
+          Total balance:{" "}
+          <Amount
+            amount={active}
+            currency={institution.accounts[0]?.currency}
+          />
+        </h3>
+        <p className="text-text-secondary!">
+          Hidden:{" "}
+          <Amount
+            amount={hidden}
+            currency={institution.accounts[0]?.currency}
+          />
+        </p>
       </>
       <div className="grid grid-cols-[repeat(auto-fit,minmax(250px,350px))] gap-4">
         {institution.accounts.map((acc: Account) => (
